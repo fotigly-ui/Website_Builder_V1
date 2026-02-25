@@ -1,0 +1,768 @@
+import React, { useState, useEffect } from 'react';
+import { Wand2, Layout, Palette, Type, Image, Code, Eye, Download, Sparkles, RefreshCw, Settings, Zap } from 'lucide-react';
+
+function AIWebsiteBuilder() {
+  const [prompt, setPrompt] = useState('');
+  const [generatedHtml, setGeneratedHtml] = useState('');
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [activeTab, setActiveTab] = useState('preview');
+  const [siteType, setSiteType] = useState('business');
+  const [colorScheme, setColorScheme] = useState('modern');
+  const [showSettings, setShowSettings] = useState(false);
+
+  const colorSchemes = {
+    modern: { primary: '#3b82f6', secondary: '#8b5cf6', accent: '#06b6d4', bg: '#ffffff', text: '#1f2937' },
+    elegant: { primary: '#1f2937', secondary: '#6b7280', accent: '#d1d5db', bg: '#f9fafb', text: '#111827' },
+    vibrant: { primary: '#ec4899', secondary: '#f59e0b', accent: '#10b981', bg: '#ffffff', text: '#1f2937' },
+    professional: { primary: '#1e40af', secondary: '#0f766e', accent: '#0891b2', bg: '#ffffff', text: '#0f172a' },
+    creative: { primary: '#7c3aed', secondary: '#db2777', accent: '#f59e0b', bg: '#fef3c7', text: '#1f2937' }
+  };
+
+  const templates = {
+    business: {
+      name: 'Professional Business',
+      sections: ['Hero with CTA', 'Services Grid', 'About Us', 'Testimonials', 'Contact Form']
+    },
+    portfolio: {
+      name: 'Creative Portfolio',
+      sections: ['Hero Banner', 'Project Gallery', 'Skills', 'About', 'Contact']
+    },
+    ecommerce: {
+      name: 'E-commerce Store',
+      sections: ['Hero with Products', 'Featured Items', 'Categories', 'Testimonials', 'Newsletter']
+    },
+    landing: {
+      name: 'Landing Page',
+      sections: ['Hero with Form', 'Features', 'Social Proof', 'Pricing', 'CTA']
+    },
+    blog: {
+      name: 'Blog/Magazine',
+      sections: ['Header with Featured', 'Article Grid', 'Categories', 'About Author', 'Subscribe']
+    }
+  };
+
+  const generateWebsite = () => {
+    setIsGenerating(true);
+    
+    setTimeout(() => {
+      const colors = colorSchemes[colorScheme];
+      const template = templates[siteType];
+      const businessName = prompt || 'Your Business';
+      
+      const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${businessName}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: ${colors.text};
+            background: ${colors.bg};
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            background: ${colors.primary};
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        nav h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        
+        nav a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, ${colors.primary} 0%, ${colors.secondary} 100%);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: ${colors.primary};
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        /* Features/Services Section */
+        .features {
+            padding: 5rem 0;
+            background: ${colors.bg};
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: ${colors.primary};
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, ${colors.primary}, ${colors.accent});
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: ${colors.text};
+        }
+        
+        .feature-card p {
+            color: #6b7280;
+            line-height: 1.8;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 5rem 0;
+            background: linear-gradient(to bottom, ${colors.bg}, #f9fafb);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: ${colors.primary};
+        }
+        
+        .about-text p {
+            font-size: 1.1rem;
+            color: #4b5563;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+        
+        .about-image {
+            background: linear-gradient(135deg, ${colors.secondary}, ${colors.accent});
+            height: 400px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 0;
+            background: white;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .testimonial-card {
+            background: #f9fafb;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid ${colors.primary};
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: #4b5563;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: ${colors.primary};
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, ${colors.primary}, ${colors.secondary});
+            color: white;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: ${colors.text};
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: ${colors.primary};
+        }
+        
+        .submit-button {
+            width: 100%;
+            background: ${colors.primary};
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .submit-button:hover {
+            background: ${colors.secondary};
+        }
+        
+        /* Footer */
+        footer {
+            background: ${colors.text};
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        footer p {
+            opacity: 0.8;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <h1>${businessName}</h1>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Transform Your Business Today</h2>
+            <p>Professional solutions tailored to your needs with cutting-edge technology</p>
+            <a href="#contact" class="cta-button">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fast & Reliable</h3>
+                    <p>Lightning-fast performance with 99.9% uptime guarantee. Your business never sleeps.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Beautiful Design</h3>
+                    <p>Stunning, modern designs that capture attention and drive engagement.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure & Safe</h3>
+                    <p>Enterprise-grade security to protect your data and your customers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile First</h3>
+                    <p>Perfectly optimized for all devices, from phones to desktops.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Easy to Scale</h3>
+                    <p>Grow your business without limits. Scale effortlessly as you expand.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock customer support to help you whenever you need it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About ${businessName}</h2>
+                    <p>We are passionate about delivering exceptional solutions that drive real results. With years of experience and a dedicated team, we've helped countless businesses achieve their goals.</p>
+                    <p>Our mission is to empower businesses with innovative technology and outstanding service. We believe in building lasting relationships with our clients and being a trusted partner in their success.</p>
+                    <p>Let us help you transform your vision into reality.</p>
+                </div>
+                <div class="about-image">
+                    🏢
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Clients Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Outstanding service! They transformed our online presence and doubled our conversions in just 3 months."</p>
+                    <p class="testimonial-author">- Sarah Johnson, CEO</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Professional, reliable, and incredibly talented. The best decision we made for our business."</p>
+                    <p class="testimonial-author">- Michael Chen, Founder</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Exceptional quality and attention to detail. They truly understand what businesses need to succeed."</p>
+                    <p class="testimonial-author">- Emily Rodriguez, Director</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Get In Touch</h2>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea rows="5" placeholder="How can we help you?" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 ${businessName}. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>`;
+
+      setGeneratedHtml(html);
+      setIsGenerating(false);
+      setActiveTab('preview');
+    }, 1500);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
+      {/* Header */}
+      <div className="bg-white border-b border-gray-200 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                <Sparkles className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  AI Website Builder
+                </h1>
+                <p className="text-sm text-gray-600">State-of-the-art site creation</p>
+              </div>
+            </div>
+            <button
+              onClick={() => setShowSettings(!showSettings)}
+              className="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
+            >
+              <Settings className="w-4 h-4" />
+              Settings
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 py-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Control Panel */}
+          <div className="lg:col-span-1 space-y-4">
+            {/* AI Prompt */}
+            <div className="bg-white rounded-xl shadow-lg p-6 border border-gray-200">
+              <div className="flex items-center gap-2 mb-4">
+                <Wand2 className="w-5 h-5 text-purple-600" />
+                <h2 className="text-lg font-semibold text-gray-800">AI Generation</h2>
+              </div>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Business/Project Name
+                  </label>
+                  <input
+                    type="text"
+                    value={prompt}
+                    onChange={(e) => setPrompt(e.target.value)}
+                    placeholder="e.g., TechStart Solutions"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <Layout className="w-4 h-4 inline mr-1" />
+                    Website Type
+                  </label>
+                  <select
+                    value={siteType}
+                    onChange={(e) => setSiteType(e.target.value)}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  >
+                    {Object.entries(templates).map(([key, template]) => (
+                      <option key={key} value={key}>{template.name}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <Palette className="w-4 h-4 inline mr-1" />
+                    Color Scheme
+                  </label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {Object.keys(colorSchemes).map((scheme) => (
+                      <button
+                        key={scheme}
+                        onClick={() => setColorScheme(scheme)}
+                        className={`px-3 py-2 rounded-lg text-xs font-medium capitalize transition-all ${
+                          colorScheme === scheme
+                            ? 'bg-blue-600 text-white shadow-lg'
+                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                        }`}
+                      >
+                        {scheme}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  onClick={generateWebsite}
+                  disabled={isGenerating}
+                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+                >
+                  {isGenerating ? (
+                    <>
+                      <RefreshCw className="w-5 h-5 animate-spin" />
+                      Generating...
+                    </>
+                  ) : (
+                    <>
+                      <Zap className="w-5 h-5" />
+                      Generate Website
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* Template Info */}
+            {siteType && (
+              <div className="bg-white rounded-xl shadow-lg p-6 border border-gray-200">
+                <h3 className="font-semibold text-gray-800 mb-3">Template Sections</h3>
+                <ul className="space-y-2">
+                  {templates[siteType].sections.map((section, index) => (
+                    <li key={index} className="flex items-center gap-2 text-sm text-gray-600">
+                      <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
+                      {section}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Features */}
+            <div className="bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl shadow-lg p-6 text-white">
+              <h3 className="font-semibold mb-3 flex items-center gap-2">
+                <Sparkles className="w-5 h-5" />
+                AI Features
+              </h3>
+              <ul className="space-y-2 text-sm opacity-90">
+                <li>✓ Instant generation</li>
+                <li>✓ Responsive design</li>
+                <li>✓ Modern animations</li>
+                <li>✓ SEO optimized</li>
+                <li>✓ Production ready</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Preview Panel */}
+          <div className="lg:col-span-2">
+            <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
+              {/* Tabs */}
+              <div className="flex border-b border-gray-200 bg-gray-50">
+                <button
+                  onClick={() => setActiveTab('preview')}
+                  className={`flex items-center gap-2 px-6 py-3 font-medium transition-colors ${
+                    activeTab === 'preview'
+                      ? 'bg-white text-blue-600 border-b-2 border-blue-600'
+                      : 'text-gray-600 hover:text-gray-800'
+                  }`}
+                >
+                  <Eye className="w-4 h-4" />
+                  Preview
+                </button>
+                <button
+                  onClick={() => setActiveTab('code')}
+                  className={`flex items-center gap-2 px-6 py-3 font-medium transition-colors ${
+                    activeTab === 'code'
+                      ? 'bg-white text-blue-600 border-b-2 border-blue-600'
+                      : 'text-gray-600 hover:text-gray-800'
+                  }`}
+                >
+                  <Code className="w-4 h-4" />
+                  Code
+                </button>
+                {generatedHtml && (
+                  <button
+                    onClick={() => {
+                      const blob = new Blob([generatedHtml], { type: 'text/html' });
+                      const url = URL.createObjectURL(blob);
+                      const a = document.createElement('a');
+                      a.href = url;
+                      a.download = 'website.html';
+                      a.click();
+                      URL.revokeObjectURL(url);
+                    }}
+                    className="ml-auto flex items-center gap-2 px-6 py-3 text-gray-600 hover:text-blue-600 font-medium transition-colors"
+                  >
+                    <Download className="w-4 h-4" />
+                    Download
+                  </button>
+                )}
+              </div>
+
+              {/* Content */}
+              <div className="h-[calc(100vh-300px)]">
+                {!generatedHtml ? (
+                  <div className="h-full flex items-center justify-center bg-gray-50">
+                    <div className="text-center">
+                      <div className="w-20 h-20 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Sparkles className="w-10 h-10 text-white" />
+                      </div>
+                      <h3 className="text-xl font-semibold text-gray-800 mb-2">
+                        Ready to Create Magic?
+                      </h3>
+                      <p className="text-gray-600 mb-6">
+                        Configure your settings and click "Generate Website" to get started
+                      </p>
+                      <div className="flex flex-wrap gap-4 justify-center text-sm text-gray-500">
+                        <div className="flex items-center gap-2">
+                          <Zap className="w-4 h-4 text-blue-600" />
+                          AI-Powered
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Layout className="w-4 h-4 text-purple-600" />
+                          Professional
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Palette className="w-4 h-4 text-pink-600" />
+                          Customizable
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ) : activeTab === 'preview' ? (
+                  <iframe
+                    srcDoc={generatedHtml}
+                    className="w-full h-full border-0"
+                    title="Website Preview"
+                  />
+                ) : (
+                  <div className="h-full overflow-auto bg-gray-900 p-6">
+                    <pre className="text-green-400 text-xs font-mono whitespace-pre-wrap">
+                      {generatedHtml}
+                    </pre>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default AIWebsiteBuilder;
